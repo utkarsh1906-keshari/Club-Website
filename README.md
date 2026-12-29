@@ -395,6 +395,16 @@ Open your browser at `http://localhost:5173`. Access the Admin Portal at `http:/
 - **Without Supabase Credentials (`DEV` mode)**: When `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` are absent, `src/lib/dataService.js` initializes `localStorage` with real ABES Club seed datasets (`drc_domains`, `drc_projects`, `drc_events`, `drc_members`, `drc_announcements`, `drc_applications`, `drc_recruitment_cycle`) so UI development remains functional offline.
 - **With Live Supabase (`DEV` or `PROD`)**: All reads and writes target PostgreSQL directly. Under `npm run build` / `npm run preview` (`import.meta.env.PROD`), local demo seed fallbacks are disabled and demo IDs (`proj-*`, `event-*`, `mem-*`, `ann-*`) are filtered out.
 
+### Browser Storage Key Reference (`localStorage`)
+| Key | Component / Service | Purpose |
+| :--- | :--- | :--- |
+| `theme` | `Navbar.jsx` | Persists active UI theme (`light` or `dark`) |
+| `drc_domains`, `drc_projects`, `drc_events`, `drc_members`, `drc_announcements`, `drc_applications`, `drc_event_registrations`, `drc_recruitment_cycle` | `dataService.js`, `SettingsAdmin.jsx` | Local `DEV` fallback datasets and response caches |
+| `drc_recruitment_form_questions` | `recruitmentService` | Stores customized question definitions and active toggles |
+| `drc_team_categories` | `teamCategoriesService` | Stores custom team categories beyond the 3 defaults |
+| `drc_applied_<cycle_id>` | `JoinUs.jsx` | Caches submitted applicant email to prevent repeat browser submissions |
+| `drc_admin_session` | `AuthContext.jsx`, `useIdleLogout.js` | Legacy token key automatically purged on mount and sign-out |
+
 ---
 
 ## 📁 Project Directory Structure
