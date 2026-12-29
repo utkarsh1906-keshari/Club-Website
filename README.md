@@ -351,6 +351,60 @@ Open your browser at `http://localhost:5173`. Access the Admin Portal at `http:/
 
 ---
 
+## 📁 Project Directory Structure
+
+```text
+Club-Website/
+├── .env.example                 # Template for VITE_* environment variables
+├── .oxlintrc.json               # Oxlint configuration (React hooks & export rules)
+├── index.html                   # SPA entry HTML with Open Graph & Google Fonts
+├── package.json                 # Dependencies and npm scripts (dev, build, lint, preview)
+├── render.yaml                  # Render Static Site blueprint, rewrites, security headers
+├── vercel.json                  # Vercel SPA rewrites and security response headers
+├── vite.config.js               # Vite + @vitejs/plugin-react configuration
+├── SETUP_ORDER.md               # Step-by-step Supabase migration & hardening checklist
+├── supabase_schema.sql          # Initial PostgreSQL schema, RLS baseline, and seed data
+├── supabase_security_fix.sql    # Production RBAC RLS policies, indexes, and constraints
+├── public/                      # Static emblems, advisor photos, and public/abes/*.webp
+└── src/
+    ├── main.jsx                 # React root mount inside StrictMode
+    ├── App.jsx                  # Router setup, AuthProvider, ErrorBoundary, route guards
+    ├── App.css                  # App shell layout flex rules
+    ├── index.css                # Global design tokens and [data-theme="dark"] overrides
+    ├── admin/                   # Admin Control Center pages & login UI
+    │   ├── AdminLogin.jsx/.css  # Admin authentication view & idle timeout notice
+    │   ├── Dashboard.jsx/.css   # Live metrics cards & recent applications table
+    │   ├── EventsAdmin.jsx      # Event CRUD & registration roster viewer
+    │   ├── ProjectsAdmin.jsx    # Domain project showcase management
+    │   ├── TeamAdmin.jsx        # Club roster & custom team category management
+    │   ├── DomainsAdmin.jsx     # Technical verticals syllabus & tech stack editor
+    │   ├── ApplicationsAdmin.jsx# Recruitment portal toggle, custom questions & review
+    │   ├── AnnouncementsAdmin.jsx# Active/scheduled club notice management
+    │   ├── UsersAdmin.jsx       # Super-admin account role & scope manager
+    │   └── SettingsAdmin.jsx    # Supabase diagnostics & recruitment cycle editor
+    ├── components/              # Shared UI & route protection components
+    │   ├── ErrorBoundary.jsx    # Runtime error recovery screen
+    │   ├── Footer.jsx/.css      # Institutional footer with domain links & portal entry
+    │   ├── ImageUpload.jsx      # Canvas-compressed image uploader & URL preset picker
+    │   ├── Navbar.jsx/.css      # Responsive header, quick search, dark/light toggle
+    │   └── ProtectedRoute.jsx   # Auth & allowedRoles guard rendering AdminLogin
+    ├── context/
+    │   └── AuthContext.jsx      # Supabase Auth session & admin_users profile state
+    ├── hooks/
+    │   └── useIdleLogout.js     # 30m inactivity timer, 60s warning, visibility wakeup
+    ├── layouts/
+    │   ├── PublicLayout.jsx     # Public shell (Navbar + Outlet + Footer)
+    │   └── AdminLayout.jsx/.css # Admin sidebar, topbar, sign-out & idle banner
+    ├── lib/
+    │   ├── supabaseClient.js    # Singleton Supabase client configuration
+    │   ├── supabase.js          # Standardized client re-export
+    │   └── dataService.js       # Service wrappers, validation, sanitization & dev seeds
+    └── pages/                   # Public-facing routes (Home, About, Domains, Projects,
+                                 # Events, Team, JoinUs, Contact + paired .css files)
+```
+
+---
+
 ## 🚢 Vercel & Render Deployment
 
 ### Vercel
