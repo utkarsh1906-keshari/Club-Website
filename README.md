@@ -252,6 +252,13 @@ const { data, error } = await supabase
   - `social_media`: Manage club leadership roster, member categories, and announcements.
 - **HTTP Security Headers**: Enforced via `vercel.json` (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`).
 
+### Security Considerations & Hardening Practices
+- **Disable Public Auth Sign-Ups**: Supabase Email Auth sign-ups must be turned off in the Supabase Dashboard (`Authentication -> Providers -> Email`) so visitors cannot create arbitrary `authenticated` accounts.
+- **No Secret Keys in Client Bundles**: Only `VITE_SUPABASE_ANON_KEY` is shipped to the browser; `service_role` keys must never be placed in `.env` or frontend code.
+- **Public Write Isolation**: Anonymous users have `INSERT`-only rights on `event_registrations` and `applications` (with no `SELECT`, `UPDATE`, or `DELETE`), preventing leakage of applicant emails, phone numbers, or roll numbers.
+- **Active Admin Verification**: Every session restoration (`getSession`), auth state change (`onAuthStateChange`), and sign-in checks `public.admin_users` for `is_active = true`, automatically signing out deactivated or unprivileged users.
+- **HTTP Security Headers**: Applied consistently across both [`vercel.json`](vercel.json) and [`render.yaml`](render.yaml).
+
 ---
 
 ## 📋 Getting Started & Setup
