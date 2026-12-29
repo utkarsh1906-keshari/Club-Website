@@ -483,6 +483,12 @@ The PostgreSQL schema ([`supabase_schema.sql`](supabase_schema.sql)) and hardeni
 | `announcements` | `SELECT` where `is_active = true` (`rls_announcements_select`) | `ALL` for `super_admin`, `social_media` |
 | `admin_users` | None | `SELECT` self (`auth_user_id = auth.uid()`); `ALL` for `super_admin` |
 
+### Seeded Club Domains & Events Reference
+[`supabase_schema.sql`](supabase_schema.sql) and [`src/lib/dataService.js`](src/lib/dataService.js) pre-define the 4 core engineering domains and 5 reference events for development seeding:
+
+- **Domains**: `ai-ml` (**AI & Machine Learning** — Edge AI & Perception), `vlsi` (**Very Large Scale Integration** — Hardware & Silicon Design), `robotics-iot` (**Robotics & IoT** — Ground Systems & Telemetry), and `drone-tech` (**Drone Technology** — Aerodynamics & Flight Dynamics).
+- **Seed Events (`DEV` fallback / `resetToDefault()`)**: `Drone & Robotics Bootcamp`, `Circuit Bid`, `FPV Drone Assembly Workshop`, `Proteus & Simulink Masterclass`, and `RobotoHack - 48h National Hackathon`.
+
 ---
 
 ## ☁️ Cloud Infrastructure & Deployment Architecture
