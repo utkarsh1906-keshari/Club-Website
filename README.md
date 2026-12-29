@@ -112,6 +112,25 @@ flowchart LR
 
 ---
 
+## 🎨 Frontend Architecture
+
+The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictMode` and mounts `<App />`:
+
+- **Provider & Routing Hierarchy (`src/App.jsx`)**:
+  - `AuthProvider` wraps `BrowserRouter`, providing session state (`user`, `adminProfile`, `loading`, `isAuthenticated`, `role`, `signIn`, `signOut`) across the application.
+  - `ErrorBoundary` wraps `<Routes>` to catch rendering exceptions without crashing the entire portal.
+  - Two distinct layout shells separate visitor and administrative concerns:
+    - **`PublicLayout` (`src/layouts/PublicLayout.jsx`)**: Renders the persistent `Navbar`, `<main><Outlet /></main>`, and `Footer` across `/`, `/about`, `/domains`, `/projects`, `/events`, `/team`, `/join`, and `/contact`.
+    - **`AdminLayout` (`src/layouts/AdminLayout.jsx`)**: Guarded by `<ProtectedRoute>` on `/admin`, rendering the role-filtered sidebar, management topbar, inactivity warning banner, and child admin routes. Any unknown path (`*`) redirects to `/`.
+- **Design System & Theming (`src/index.css`)**:
+  - Built using vanilla CSS custom properties (`--color-bg-base`, `--color-bg-surface`, `--color-primary`, `--shadow-*`, `--radius-*`) with `[data-theme="dark"]` overrides toggled from `Navbar.jsx` and persisted in `localStorage`.
+  - Uses `Inter` and `Plus Jakarta Sans` loaded via Google Fonts in `index.html`.
+- **Reusable Client-Side Image Handling (`src/components/ImageUpload.jsx`)**:
+  - Supports device drag-and-drop uploads, URL inputs, and preset galleries.
+  - Compresses uploaded images in-browser via HTML5 `<canvas>` (`maxDim` 600px for circle avatars, 1000px for banners; WebP/JPEG quality `0.82`) and converts Google Drive/Dropbox share URLs via `normalizeImageUrl`.
+
+---
+
 ## 🔐 Security Architecture
 
 - **Supabase Authentication**: Admins authenticate securely via email and password using `supabase.auth.signInWithPassword`.
