@@ -489,6 +489,12 @@ The PostgreSQL schema ([`supabase_schema.sql`](supabase_schema.sql)) and hardeni
 - **Domains**: `ai-ml` (**AI & Machine Learning** — Edge AI & Perception), `vlsi` (**Very Large Scale Integration** — Hardware & Silicon Design), `robotics-iot` (**Robotics & IoT** — Ground Systems & Telemetry), and `drone-tech` (**Drone Technology** — Aerodynamics & Flight Dynamics).
 - **Seed Events (`DEV` fallback / `resetToDefault()`)**: `Drone & Robotics Bootcamp`, `Circuit Bid`, `FPV Drone Assembly Workshop`, `Proteus & Simulink Masterclass`, and `RobotoHack - 48h National Hackathon`.
 
+### SQL Preflight Audit & Deduplication (`supabase_security_fix.sql`)
+Before enforcing unique indexes and constraints on an existing database, [`supabase_security_fix.sql`](supabase_security_fix.sql) provides idempotent audit blocks:
+- **PART 0 (Preflight Audit Queries `0.1`–`0.5`)**: Inspects active `recruitment_cycles`, detects duplicate `(event_id, lower(email))` or `(lower(email), cycle_id)` rows, lists active `pg_policies`, and flags rows that would fail length/size checks.
+- **PART 1 (Optional Deduplication)**: Retains the earliest `created_at` row per `(event_id, lower(email))` using `DISTINCT ON` before creating `idx_unique_event_registration`.
+- **PART 3 (`NOT VALID` Constraints)**: Adds client-aligned `CHECK` constraints (`chk_app_*`, `chk_reg_*`) with `NOT VALID` so new writes are validated immediately without blocking legacy historical rows.
+
 ---
 
 ## ☁️ Cloud Infrastructure & Deployment Architecture
