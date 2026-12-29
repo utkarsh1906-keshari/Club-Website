@@ -141,6 +141,10 @@ The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictM
 - **Design System & Theming (`src/index.css`)**:
   - Built using vanilla CSS custom properties (`--color-bg-base`, `--color-bg-surface`, `--color-primary`, `--shadow-*`, `--radius-*`) with `[data-theme="dark"]` overrides toggled from `Navbar.jsx` and persisted in `localStorage`.
   - Uses `Inter` and `Plus Jakarta Sans` loaded via Google Fonts in `index.html`.
+  - **Core Color & Layout Tokens**:
+    - Light theme defaults (`:root`): `--color-bg-base: #f8fafc`, `--color-bg-surface: #ffffff`, `--color-bg-elevated: #f1f5f9`, `--color-primary: #0284c7`, `--color-accent-indigo: #6366f1`, `--color-accent-emerald: #059669`, `--color-accent-amber: #d97706`.
+    - Dark theme overrides (`[data-theme="dark"]`): `--color-bg-base: #0a0d14`, `--color-bg-surface: #101522`, `--color-bg-elevated: #161e31`, `--color-primary: #38bdf8`, `--color-text-primary: #f8fafc`.
+    - Spacing & radii scales: `--spacing-xs` (`0.25rem`) through `--spacing-4xl` (`7rem`), `--radius-sm` (`6px`) through `--radius-full` (`9999px`), and easing curves (`--transition-fast: 160ms`, `--transition-normal: 250ms`, `--transition-smooth: 400ms` with `cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Reusable Client-Side Image Handling (`src/components/ImageUpload.jsx`)**:
   - Supports device drag-and-drop uploads, URL inputs, and preset galleries.
   - Compresses uploaded images in-browser via HTML5 `<canvas>` (`maxDim` 600px for circle avatars, 1000px for banners; WebP/JPEG quality `0.82`) and converts Google Drive/Dropbox share URLs via `normalizeImageUrl`.
