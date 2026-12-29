@@ -439,6 +439,20 @@ The PostgreSQL schema ([`supabase_schema.sql`](supabase_schema.sql)) and hardeni
 
 ---
 
+## ☁️ Cloud Infrastructure & Deployment Architecture
+
+The system runs on a decoupled **edge-cached static frontend + managed cloud backend** model with zero custom server maintenance:
+
+1. **Static Edge Delivery (Vercel / Render)**:
+   - `vite build` outputs static HTML/CSS/JS bundles to `./dist`.
+   - Both [`vercel.json`](vercel.json) and [`render.yaml`](render.yaml) rewrite all client routes (`/(.*)` and `/*`) to `/index.html` so deep links such as `/domains?domain=ai-ml`, `/events`, `/join`, and `/admin/applications` resolve cleanly on browser reload.
+   - Edge security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`) are injected on all responses.
+2. **Managed Data & Identity Plane (Supabase Cloud)**:
+   - Browser clients connect directly over HTTPS to Supabase Auth (GoTrue JWT tokens) and PostgREST over the `public` PostgreSQL schema.
+   - Public traffic uses the scoped `anon` key constrained strictly by RLS policies; authenticated administrators attach their session JWT automatically via `@supabase/supabase-js`.
+
+---
+
 ## 🚢 Vercel & Render Deployment
 
 ### Vercel
