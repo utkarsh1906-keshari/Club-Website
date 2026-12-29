@@ -97,11 +97,18 @@ flowchart LR
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 19, Vite, React Router DOM v7
-- **Styling**: Vanilla CSS Design System, Responsive Flex/Grid Layouts, Lucide React Icons
-- **Backend & Database**: Supabase (PostgreSQL, Row Level Security, Supabase Auth)
-- **Deployment**: Vercel (SPA Rewrites, HTTP Security Headers)
-- **Tooling**: Oxlint, Git
+| Layer | Technology | Version (`package.json`) | Purpose |
+| :--- | :--- | :--- | :--- |
+| **UI Library** | React / React DOM | `^19.2.8` | Component-based SPA rendering and state management |
+| **Routing** | React Router DOM | `^7.18.3` | Nested public/admin routing, URL query filters, catch-all fallback |
+| **Build Tool** | Vite & `@vitejs/plugin-react` | `^8.2.2` / `^6.1.0` | Fast HMR dev server and production asset bundling (`dist/`) |
+| **Icons** | Lucide React | `^1.41.0` | Lightweight SVG icon system across public and admin UIs |
+| **Styling** | Vanilla CSS + CSS Variables | — | Design tokens (`index.css`) with light/dark theme switching |
+| **BaaS SDK** | `@supabase/supabase-js` | `^2.115.0` | PostgreSQL PostgREST queries, JWT auth, session persistence |
+| **Database & Auth** | Supabase Cloud (PostgreSQL) | Managed | Relational tables, unique indexes, CHECK rules, RLS policies |
+| **Linting** | Oxlint (`oxlint`) | `^1.79.0` | Fast static analysis with React hooks and component export rules |
+| **Type Definitions** | `@types/react` / `@types/react-dom` | `^19.2.18` / `^19.2.4` | Editor IntelliSense and JSX type definitions |
+| **Hosting** | Vercel & Render | — | Static CDN hosting with SPA rewrites and HTTP security headers |
 
 ---
 
