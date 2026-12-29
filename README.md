@@ -56,6 +56,16 @@ Managing an active technical engineering club with multiple specialized vertical
 - **Contact (`/contact`)**: Official lab coordinates (Robotics Innovation Hub, Lab 304), direct email (`contact@droneandrobotics.club`), social links, and an interactive inquiry form.
 - **Global Navigation & Theme**: Responsive sticky `Navbar` with keyword-routed quick search, mobile drawer, and persistent light/dark theme toggle (`localStorage.theme` and `data-theme` attribute).
 
+### Admin Control Center (`/admin`)
+- **System Overview (`/admin`)**: Real-time summary cards for Events, Projects, Club Members, and Join Applications (including unread `New` badge counts) plus a recent applicants table with inline status updates.
+- **Role-Filtered Sidebar & Topbar**: Dynamically exposes management routes based on the authenticated administrator's `role` (`super_admin`, `domain_lead`, `event_manager`, `social_media`).
+- **Event & Registration Management (`/admin/events`)**: Create, edit, archive (`is_past`), toggle registration open/closed, and inspect event-specific participant rosters.
+- **Projects & Domains Management (`/admin/projects`, `/admin/domains`)**: Maintain domain metadata, focus areas, technology tags, featured flags, and compressed image assets via `ImageUpload`.
+- **Team & Announcements (`/admin/team`, `/admin/announcements`)**: Sortable member roster across leadership/technical/management verticals and scheduled announcement banners with expiry timestamps.
+- **Recruitment & Applications (`/admin/applications`, `/admin/settings`)**: Single-click open/close toggle for recruitment portals, new round creation, dynamic question toggles, applicant review statuses (`New`, `Under Review`, `Accepted`, `Rejected`), and cycle configuration.
+- **Admin User Governance (`/admin/users`)**: Super-admin interface for managing `admin_users` roles, domain scopes, and active status.
+- **Idle Session Protection**: Automatic 30-minute inactivity logout (`useIdleLogout`) with a 60-second countdown warning banner and multi-tab `SIGNED_OUT` synchronization.
+
 ---
 
 ## 🛠️ Tech Stack
