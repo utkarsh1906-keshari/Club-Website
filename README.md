@@ -678,3 +678,32 @@ npm run preview
    npm run build
    ```
    Ensure zero linter errors and a clean Vite build before opening a pull request against `main`.
+
+---
+
+## ❔ Frequently Asked Questions (FAQ)
+
+<details>
+<summary><strong>Can I run the site locally without setting up Supabase first?</strong></summary>
+<p>Yes. When running <code>npm run dev</code> without <code>VITE_SUPABASE_URL</code> or <code>VITE_SUPABASE_ANON_KEY</code> configured, <code>src/lib/dataService.js</code> automatically seeds realistic ABES club data into browser <code>localStorage</code>. Note that live database persistence and production builds require a configured Supabase project.</p>
+</details>
+
+<details>
+<summary><strong>Why can a student apply only once per recruitment cycle?</strong></summary>
+<p>PostgreSQL enforces the unique index <code>unique_application_email_per_cycle</code> on <code>(lower(email), cycle_id)</code>, and <code>JoinUs.jsx</code> caches the submitted email locally under <code>drc_applied_&lt;cycle_id&gt;</code>. When an admin opens a new recruitment round with a fresh <code>cycle_id</code>, students can apply again.</p>
+</details>
+
+<details>
+<summary><strong>Is an <code>@abes.ac.in</code> email strictly required to apply on <code>/join</code>?</strong></summary>
+<p>The UI recommends <code>@abes.ac.in</code> addresses and highlights non-college emails, while form validation accepts any properly formatted email address with a domain.</p>
+</details>
+
+<details>
+<summary><strong>How are recruitment deadlines evaluated across time zones?</strong></summary>
+<p>Both <code>JoinUs.jsx</code> and <code>applicationsService.create()</code> parse the cycle <code>deadline</code> date at <code>23:59:59.999+05:30</code> (Asia/Kolkata IST), closing the form automatically once IST midnight passes.</p>
+</details>
+
+<details>
+<summary><strong>How do I grant admin access to another team lead?</strong></summary>
+<p>First create the user in <strong>Supabase Dashboard -> Authentication -> Users</strong> (with Auto Confirm enabled), then add their matching <code>auth_user_id</code>, email, and role (<code>domain_lead</code>, <code>event_manager</code>, <code>social_media</code>, or <code>super_admin</code>) into <code>public.admin_users</code>.</p>
+</details>
