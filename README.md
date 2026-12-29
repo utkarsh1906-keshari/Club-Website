@@ -621,3 +621,18 @@ npm run preview
 - **Technical Domain & Project Recruiting Showcase**: Prospective 1st- and 2nd-year engineering students explore real club builds across AI/ML, VLSI, Robotics & IoT, and Drone Tech before choosing a vertical.
 - **Leadership & Faculty Roster Publishing**: Media leads maintain categorized profiles for the Faculty Coordinator (`leadership`), domain heads (`technical`), and operations leads (`management`).
 - **Time-Sensitive Campus Notices**: Active announcement banners on the home page direct visitors directly to `/join` or `/events`.
+
+---
+
+## 🔄 Operational Workflows
+
+### Event Lifecycle Workflow
+1. **Publish**: An `event_manager` or `super_admin` creates an event in `/admin/events` with `registration_open = true` and `is_past = false`.
+2. **Register**: Students view the event on `/events`, fill out Solo or Team details, pass client validation, and receive a reference pass ID (`ABES-EVT-XXXXXX`) upon successful PostgreSQL insert.
+3. **Inspect**: Coordinators open **Registrations** inside `/admin/events` to inspect enrolled teams, roll numbers, and contact info.
+4. **Archive**: Once complete, an admin sets `registration_open = false` or marks `is_past = true`, immediately blocking further inserts at the database RLS policy level (`rls_registrations_insert`).
+
+### Recruitment Drive Workflow
+1. **Configure Cycle**: `super_admin` sets the active cycle ID, title, target years, and deadline in `/admin/settings` or toggles the portal open in `/admin/applications`.
+2. **Candidate Submission**: Students submit one application per `(lower(email), cycle_id)` via `/join`, checked against `deadline` at `23:59:59.999+05:30` IST.
+3. **Triage & Review**: `domain_lead` and `super_admin` filter submissions by domain/status, review applicant details, and advance statuses (`New` -> `Under Review` -> `Accepted` / `Rejected`).
