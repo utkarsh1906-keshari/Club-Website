@@ -555,3 +555,19 @@ Verified club photography and emblem assets bundled in [`public/`](public/) and 
 | [`public/abes/robotohack.webp`](public/abes/robotohack.webp) | RobotoHack 48-hour hackathon showcase poster |
 
 *Note: Dedicated rendered page screenshots are not yet committed in the repository. To preview live pages locally, start `npm run dev` and inspect `/`, `/domains`, `/events`, `/join`, and `/admin`.*
+
+---
+
+## 🛡️ Error Handling & Resilience
+
+- **React `ErrorBoundary` (`src/components/ErrorBoundary.jsx`)**: Wraps all application routes in `App.jsx`. Uncaught render exceptions log to the console and present a recovery screen with **Reload Page** (`window.location.reload()`) and **Back to Home** (`/`).
+- **Database Constraint Error Mapping (`dataService.js`, `Events.jsx`, `JoinUs.jsx`)**:
+  - PostgreSQL SQLSTATE `23505` (unique violation) surfaces human-readable messages (*"You are already registered for this event."* / *"You have already applied for this recruitment cycle."*).
+  - PostgreSQL SQLSTATE `42501` (RLS denial when cycles/events close) informs users that registrations or applications are currently closed.
+- **Auth & Access-Control Guards (`AuthContext.jsx`, `ProtectedRoute.jsx`)**:
+  - Invalid login credentials always throw a generic *"Wrong email or password"* error to prevent user enumeration.
+  - Authenticated Supabase Auth users without an active `admin_users` row are signed out immediately with *"You are not an admin"*.
+  - Authenticated admins hitting unauthorized sub-routes see an explicit **Access Restricted** view showing their active role and a dashboard return link.
+- **Storage & Asset Fallbacks**:
+  - `getLocal()` validates `localStorage` JSON types before returning cached arrays, resetting to `SEED_*` defaults if corrupted.
+  - Member and card `<img>` tags attach `onError` handlers falling back to `/club-emblem.png`.
