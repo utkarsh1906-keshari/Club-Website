@@ -582,6 +582,10 @@ The Admin Control Center uses route-level and UI-level Role-Based Access Control
 - **Sleep / Background Tab Guard**: Listens to `visibilitychange`; if a laptop wakes or tab regains focus after `IDLE_MS`, logout executes immediately.
 - **Client-Side Redirect & Multi-Tab Sync**: Navigates to `/admin?reason=idle` (displaying *"You were logged out because of inactivity. Please log in again."*) and clears all open admin tabs simultaneously via `supabase.auth.onAuthStateChange` (`SIGNED_OUT`).
 
+### Admin Login UX (`src/admin/AdminLogin.jsx`)
+- Provides accessible email/password validation (`role="alert"` error banner, `aria-invalid`, and `.login-shake` feedback), password visibility toggling (`aria-label="Toggle password visibility"`), and auto-focus on `#admin-email`.
+- Detects both `?reason=idle` query parameters and router `location.state?.reason === 'idle'` to show the inactivity notice without triggering on direct visits or manual logouts.
+
 ---
 
 ## 🖼️ Screenshots & Visual Assets
