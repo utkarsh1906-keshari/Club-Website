@@ -681,6 +681,10 @@ npm run preview
 - **Idle Logout Timing**: Temporarily lower `IDLE_MS` and `WARNING_MS` in `src/hooks/useIdleLogout.js` locally, wait for the countdown banner, test **Stay logged in**, confirm automatic redirect to `/admin?reason=idle`, and restore `30 * 60 * 1000` / `60 * 1000` before committing.
 - **Multi-Tab Sign-Out**: Open two `/admin` tabs, click **Sign Out** in one, and verify the second tab returns to `AdminLogin` via `onAuthStateChange`.
 
+### Static Analysis Profile (`.oxlintrc.json`)
+- `oxlint` enforces React correctness (`react/rules-of-hooks: error`) and Fast Refresh export warnings (`react/only-export-components: warn` with `allowConstantExport: true`) alongside `oxc` rules.
+- Any new edits must exit with `0 errors` under `npm run lint` and compile cleanly via `npm run build` (`vite build`).
+
 ---
 
 ## ⚡ Performance Considerations
