@@ -545,8 +545,8 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
 ## 📖 User Guide (Visitors & Student Applicants)
 
 1. **Exploring Club Domains & Projects**:
-   - Open `/domains` and click any technical division card (**AI & Machine Learning**, **VLSI**, **Robotics & IoT**, **Drone Technology**) to inspect focus areas, toolchains, and linked domain projects.
-   - Visit `/projects` to filter builds by domain or search by project title, technology tag, or team member name.
+   - Open `/domains` and click any technical division card (**AI & Machine Learning**, **VLSI**, **Robotics & IoT**, **Drone Technology**) to inspect focus areas, toolchains, and linked domain projects. Supports deep-linking via both `?domain=<id>` and `?id=<id>` (updating URL history cleanly with `{ replace: true }`).
+   - Visit `/projects` to filter builds via `?domain=<id>` or search interactively across `title`, `description`, `technologies`, and `team_members`.
    - Use the top navbar search icon (`Search`) to jump quickly to matching sections using keywords (`event`, `project`, `team`, `domain`, `join`).
 2. **Registering for Workshops & Hackathons**:
    - Navigate to `/events` and filter by category (`All`, `Bootcamp`, `Competition`, `Workshop`, `Hackathon`).
