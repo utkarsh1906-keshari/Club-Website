@@ -571,3 +571,26 @@ Verified club photography and emblem assets bundled in [`public/`](public/) and 
 - **Storage & Asset Fallbacks**:
   - `getLocal()` validates `localStorage` JSON types before returning cached arrays, resetting to `SEED_*` defaults if corrupted.
   - Member and card `<img>` tags attach `onError` handlers falling back to `/club-emblem.png`.
+
+---
+
+## 🧪 Testing & Verification
+
+The project currently verifies code quality via **Oxlint** and **Vite production bundling** (no automated unit/E2E test runner is configured in `package.json`):
+
+```bash
+# 1. Static analysis & React Hooks check
+npm run lint
+
+# 2. Production bundle verification (outputs dist/)
+npm run build
+
+# 3. Preview production mode locally (tests import.meta.env.PROD behavior)
+npm run preview
+```
+
+### Manual Functional Verification Checklist
+- **Public Forms & RLS**: Submit an entry on `/events` and `/join`, then test duplicate submission with the same email to confirm `23505` rejection.
+- **Role Isolation**: Log in to `/admin` with a scoped role (e.g., `event_manager`) and verify `/admin/users` displays the **Access Restricted** guard.
+- **Idle Logout Timing**: Temporarily lower `IDLE_MS` and `WARNING_MS` in `src/hooks/useIdleLogout.js` locally, wait for the countdown banner, test **Stay logged in**, confirm automatic redirect to `/admin?reason=idle`, and restore `30 * 60 * 1000` / `60 * 1000` before committing.
+- **Multi-Tab Sign-Out**: Open two `/admin` tabs, click **Sign Out** in one, and verify the second tab returns to `AdminLogin` via `onAuthStateChange`.
