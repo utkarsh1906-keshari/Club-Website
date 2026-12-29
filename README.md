@@ -22,6 +22,17 @@ The Drone & Robotics Club (DRC) portal serves as the unified digital hub for col
 
 ---
 
+## ❓ Problem Statement
+
+Managing an active technical engineering club with multiple specialized verticals (AI/ML, VLSI, Robotics & IoT, Drone Technology) introduces recurring operational bottlenecks when handled through disconnected tools:
+
+1. **Fragmented Public Information**: Domain syllabi, hardware projects, team rosters, and urgent club notices often become outdated across static PDFs or scattered social posts.
+2. **Unvalidated Event Sign-ups**: Ad-hoc registration forms frequently suffer from duplicate submissions, unstandardized roll-number/phone formatting, and registrations continuing after an event has closed or passed.
+3. **Manual Recruitment Coordination**: Managing yearly or multi-round student inductions across spreadsheets creates duplicate entries per candidate, inconsistent deadline enforcement across time zones, and difficulty assigning reviews to specific domain leads.
+4. **Insecure Client-Side Admin Access**: Relying on hardcoded passkeys or shared credentials in frontend code exposes administrative operations and lacks per-role boundaries between event coordinators, media leads, domain leads, and super administrators.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, React Router DOM v7
