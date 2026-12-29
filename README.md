@@ -167,6 +167,64 @@ All database interactions are encapsulated in [`src/lib/dataService.js`](src/lib
 - `cleanNull(val)` / `cleanArray(val)`: Strips blank whitespace to `null` or clean string arrays before database writes.
 - `sanitizeEvent(evt)`: Normalizes legacy event keys into canonical `events` columns.
 
+### API Request & Response Examples
+
+**1. Fetching Active Announcements (Public Read)**
+```javascript
+const { data, error } = await supabase
+  .from('announcements')
+  .select('*')
+  .eq('is_active', true)
+  .order('created_at', { ascending: false });
+```
+Example response payload:
+```json
+[
+  {
+    "id": "b7c4e8a2-...",
+    "title": "Recruitment Cycle 2026–2027 is Now Live!",
+    "content": "Applications are officially open for 1st & 2nd year students.",
+    "badge": "Recruitment",
+    "link_url": "/join",
+    "is_active": true,
+    "expires_at": "2026-09-30T23:59:59+00:00"
+  }
+]
+```
+
+**2. Submitting an Event Registration (Anonymous Insert Without `.select()`)**
+Because anonymous visitors do not hold `SELECT` permissions on `event_registrations`, `eventRegistrationsService.create` performs an insert without chaining `.select()`:
+```javascript
+const { error } = await supabase
+  .from('event_registrations')
+  .insert([{
+    event_id: '<event-uuid>',
+    full_name: 'Aarav Patel',
+    email: 'aarav.p@abes.ac.in',
+    phone: '+91 9876543210',
+    roll_no: '2300320100012',
+    branch: 'Computer Science & Engineering',
+    year: '2nd Year',
+    participation_type: 'Team',
+    team_name: 'AeroQuad',
+    team_size: 3,
+    team_members: 'Aarav, Devika, Rohan'
+  }]);
+```
+Possible PostgreSQL error responses handled by the UI:
+- `23505` (unique constraint violation): *"You are already registered for this event."*
+- `42501` (RLS policy violation when event is past or `registration_open = false`): *"Registration for this event is currently closed."*
+
+**3. Admin Role Verification (`AuthContext.jsx`)**
+```javascript
+const { data, error } = await supabase
+  .from('admin_users')
+  .select('id, auth_user_id, name, email, role, domain_scope, is_active')
+  .eq('auth_user_id', authUserId)
+  .eq('is_active', true)
+  .maybeSingle();
+```
+
 ---
 
 ## 🔐 Security Architecture
