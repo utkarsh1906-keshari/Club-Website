@@ -256,6 +256,12 @@ const { data, error } = await supabase
 
 ## 📋 Getting Started & Setup
 
+### 0. Prerequisites
+- **Node.js & npm**: Node.js LTS (recommended v18+ / v20+ for Vite 8 and React 19 tooling) and `npm`.
+- **Git**: For repository cloning and branch management.
+- **Supabase Project**: A Supabase account with PostgreSQL and Email Auth enabled (only required for live backend persistence; local dev can boot with built-in seed data).
+- **Modern Browser**: Chrome, Edge, Firefox, or Safari with ES modules and `localStorage` enabled.
+
 ### 1. Clone & Install Dependencies
 ```bash
 git clone https://github.com/utkarsh1906-keshari/Club-Website.git
