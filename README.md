@@ -550,7 +550,8 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
    - Use the top navbar search icon (`Search`) to jump quickly to matching sections using keywords (`event`, `project`, `team`, `domain`, `join`).
 2. **Registering for Workshops & Hackathons**:
    - Navigate to `/events` and filter by category (`All`, `Bootcamp`, `Competition`, `Workshop`, `Hackathon`).
-   - Open registration on an active upcoming event, choose **Solo** or **Team** (hackathons default to `Team`), complete your student details, and save the generated confirmation code (`ABES-EVT-XXXXXX`).
+   - Open registration on an active upcoming event, choose **Solo** or **Team** (events whose category includes `hackathon` automatically pre-select `Team` participation), complete your student details, and save the generated confirmation code (`ABES-EVT-XXXXXX`).
+   - While the registration modal (`Events.jsx`) is open, document body scrolling is locked (`overflow: hidden`) and pressing `Escape` dismisses the modal cleanly.
 3. **Applying via the Join Us Portal**:
    - Open `/join` to check whether the active recruitment cycle is open and view the deadline formatted in IST (`Asia/Kolkata`).
    - Complete the active form fields (using your `@abes.ac.in` email where recommended) and submit once per cycle.
