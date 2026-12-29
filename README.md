@@ -331,17 +331,23 @@ ON CONFLICT (email) DO UPDATE SET
 
 ## 💻 Local Development
 
-Run the Vite local development server:
+Run the Vite local development server with Hot Module Replacement (HMR):
 ```bash
 npm run dev
 ```
 Open your browser at `http://localhost:5173`. Access the Admin Portal at `http://localhost:5173/admin`.
 
-To check code quality and build:
-```bash
-npm run lint
-npm run build
-```
+### Available npm Scripts
+| Script | Command | Description |
+| :--- | :--- | :--- |
+| `dev` | `npm run dev` | Starts Vite development server (default port `5173`) |
+| `build` | `npm run build` | Bundles optimized static production assets into `dist/` |
+| `lint` | `npm run lint` | Runs `oxlint` across `src/` with rules from `.oxlintrc.json` |
+| `preview` | `npm run preview` | Serves the production `dist/` bundle locally to verify `PROD` behavior |
+
+### Development vs. Production Mode Behavior
+- **Without Supabase Credentials (`DEV` mode)**: When `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` are absent, `src/lib/dataService.js` initializes `localStorage` with real ABES Club seed datasets (`drc_domains`, `drc_projects`, `drc_events`, `drc_members`, `drc_announcements`, `drc_applications`, `drc_recruitment_cycle`) so UI development remains functional offline.
+- **With Live Supabase (`DEV` or `PROD`)**: All reads and writes target PostgreSQL directly. Under `npm run build` / `npm run preview` (`import.meta.env.PROD`), local demo seed fallbacks are disabled and demo IDs (`proj-*`, `event-*`, `mem-*`, `ann-*`) are filtered out.
 
 ---
 
