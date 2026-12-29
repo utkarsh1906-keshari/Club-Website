@@ -33,6 +33,16 @@ Managing an active technical engineering club with multiple specialized vertical
 
 ---
 
+## 🎯 Project Objectives
+
+- **Centralized Engineering Showcase**: Present verified club domains, projects, active announcements, and team directories from a single PostgreSQL source of truth.
+- **Reliable Student Onboarding & Event Sign-ups**: Provide responsive, validated registration and recruitment workflows backed by database unique indexes, CHECK constraints, and India Standard Time (`Asia/Kolkata`) deadline cutoffs.
+- **Zero-Server BaaS Operations**: Operate as a static Single-Page Application (SPA) hosted on Vercel or Render while delegating authentication, authorization, and persistence to Supabase Cloud.
+- **Defense-in-Depth Role Governance**: Restrict every administrative write and private read path via Supabase Auth (`auth.uid()`) and SQL `SECURITY DEFINER` role checks (`super_admin`, `domain_lead`, `event_manager`, `social_media`).
+- **Maintainable Developer Experience**: Enable offline-tolerant local development with seeded fallback data in Vite `DEV` mode while enforcing strict database connectivity in `PROD` builds.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, React Router DOM v7
