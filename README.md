@@ -172,6 +172,7 @@ Instead of maintaining a custom Node/Express or Python server, the project relie
   - If credentials are missing, `supabase` evaluates to `null` (with a console warning in `DEV` mode only).
 - **Environment-Aware Data Layer (`src/lib/dataService.js`)**:
   - **Production (`import.meta.env.PROD`)**: Operates strictly against PostgreSQL through Supabase. Filters out any legacy demo IDs (`proj-*`, `event-*`, `mem-*`, `ann-*`, `isDemo`) and throws explicit errors if Supabase is unavailable or rejects a request.
+  - **Production Mutation Guards**: Admin modules (`EventsAdmin.jsx`, `ProjectsAdmin.jsx`, `TeamAdmin.jsx`, `AnnouncementsAdmin.jsx`) and service `update`/`delete` methods explicitly block editing or deleting local demo records (`proj-*`, `event-*`, `mem-*`, `ann-*`, `isDemo`) in `PROD`, while never sending client-supplied `id` or `created_at` fields on UUID inserts.
   - **Local Development (`import.meta.env.DEV`)**: Gracefully falls back to seeded club datasets (`SEED_DOMAINS`, `SEED_PROJECTS`, `SEED_EVENTS`, `SEED_MEMBERS`, `SEED_RECRUITMENT_CYCLE`, `SEED_APPLICATIONS`, `SEED_ANNOUNCEMENTS`) cached under `drc_*` keys in `localStorage` when Supabase is unconfigured or unreachable.
 
 ---
