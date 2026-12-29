@@ -591,6 +591,11 @@ The Admin Control Center uses route-level and UI-level Role-Based Access Control
 - Provides accessible email/password validation (`role="alert"` error banner, `aria-invalid`, and `.login-shake` feedback), password visibility toggling (`aria-label="Toggle password visibility"`), and auto-focus on `#admin-email`.
 - Detects both `?reason=idle` query parameters and router `location.state?.reason === 'idle'` to show the inactivity notice without triggering on direct visits or manual logouts.
 
+### Recruitment Portal & Question Builder (`src/admin/ApplicationsAdmin.jsx`)
+- **Single-Click Open/Close Toggle**: Reopening a closed portal automatically generates a new `cycle-<timestamp>` identifier and increments `round_number` (`Recruitment Drive (Round N)`) so prior applicants are not locked out in new drives.
+- **Explicit Round Reset (`handleStartNewRound`)**: Preserves all historical rows in PostgreSQL while creating a fresh active round.
+- **Dynamic Question Builder**: Administrators can toggle `active` state on built-in questions, add custom `text` / `select` questions with comma-separated options, and bulk-transition unread `New` submissions to `Under Review` via `markAllAsReviewed()`.
+
 ---
 
 ## 🖼️ Screenshots & Visual Assets
