@@ -719,3 +719,12 @@ Potential technical enhancements directly aligned with the current codebase arch
 - **Database-Synced Recruitment Questions & Team Categories**: Persist custom form builder schemas (`questions`) and custom member categories in PostgreSQL rather than browser `localStorage`.
 - **Supabase Storage Integration**: Upload compressed images from [`src/components/ImageUpload.jsx`](src/components/ImageUpload.jsx) to Supabase Storage buckets instead of storing base64 data URIs inside database text columns.
 - **Automated Testing Suite**: Add component/service unit tests and Playwright end-to-end checks covering RLS rejections, duplicate checks, and admin idle-timeout transitions.
+
+---
+
+## 🙏 Acknowledgements
+
+- **ABES Engineering College, Ghaziabad** — Institutional support, Robotics Innovation Hub (Lab 304), and Flight Cage infrastructure.
+- **Ms. Unnati Mehta** (*Assistant Professor, Dept. of ECE & Faculty Coordinator*) — Academic mentorship, administrative guidance, and oversight of club initiatives.
+- **DRC Executive Council & Domain Leads** — Technical leadership across AI & Machine Learning, VLSI, Robotics & IoT, Drone Technology, Events, Outreach, and Media.
+- **Open-Source Ecosystem** — Built with React, Vite, React Router, Supabase (`@supabase/supabase-js`), Lucide React icons, and Oxlint.
