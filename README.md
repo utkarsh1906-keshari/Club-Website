@@ -43,6 +43,21 @@ Managing an active technical engineering club with multiple specialized vertical
 
 ---
 
+## ✨ Key Features
+
+### Public Website (`PublicLayout`)
+- **Home (`/`)**: Institutional hero header showcasing ABES Engineering College alongside the Drone & Robotics Club emblem, live active announcement pill (`announcementsService.getAll(true)`), portal gateway cards, Faculty Advisor message (Ms. Unnati Mehta), and recruitment call-to-action banner.
+- **About (`/about`)**: Club charter, engineering philosophy, core values, and hands-on focus highlights.
+- **Technical Domains (`/domains`)**: Interactive domain switcher supporting URL query parameters (`?domain=ai-ml`, `vlsi`, `robotics-iot`, `drone-tech`), displaying lead names, focus areas, technology stacks, and linked domain projects.
+- **Projects (`/projects`)**: Domain filter tabs and real-time search across project titles, descriptions, technology tags, and contributing team members, with GitHub and demo links.
+- **Events & Workshops (`/events`)**: Category filtering (`all`, `bootcamp`, `competition`, `workshop`, `hackathon`) and interactive registration modal supporting Solo and Team entries with confirmation codes (`ABES-EVT-XXXXXX`).
+- **Team Directory (`/team`)**: Categorized roster grouping **Club Leadership** (`leadership`), **Technical Domain Leads** (`technical`), **Creative & Management Team** (`management`), and dynamic custom categories.
+- **Join Us (`/join`)**: Live recruitment status banner, IST (`Asia/Kolkata`) deadline countdown/closing-soon indicator, `@abes.ac.in` email guidance, duplicate-submission prevention, and dynamic custom form questions.
+- **Contact (`/contact`)**: Official lab coordinates (Robotics Innovation Hub, Lab 304), direct email (`contact@droneandrobotics.club`), social links, and an interactive inquiry form.
+- **Global Navigation & Theme**: Responsive sticky `Navbar` with keyword-routed quick search, mobile drawer, and persistent light/dark theme toggle (`localStorage.theme` and `data-theme` attribute).
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, React Router DOM v7
