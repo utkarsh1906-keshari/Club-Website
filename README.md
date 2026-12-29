@@ -601,3 +601,13 @@ npm run preview
 - **Role Isolation**: Log in to `/admin` with a scoped role (e.g., `event_manager`) and verify `/admin/users` displays the **Access Restricted** guard.
 - **Idle Logout Timing**: Temporarily lower `IDLE_MS` and `WARNING_MS` in `src/hooks/useIdleLogout.js` locally, wait for the countdown banner, test **Stay logged in**, confirm automatic redirect to `/admin?reason=idle`, and restore `30 * 60 * 1000` / `60 * 1000` before committing.
 - **Multi-Tab Sign-Out**: Open two `/admin` tabs, click **Sign Out** in one, and verify the second tab returns to `AdminLogin` via `onAuthStateChange`.
+
+---
+
+## ⚡ Performance Considerations
+
+- **Client-Side Image Compression (`ImageUpload.jsx`)**: Device uploads are resized to a maximum dimension (`600px` for circular avatars, `1000px` for banners) and encoded as lightweight WebP (`0.82` quality, JPEG fallback) in HTML5 Canvas to avoid multi-megabyte payloads and `localStorage` quota exhaustion.
+- **WebP Asset Delivery**: Event and domain photography under `public/abes/` is stored in `.webp` format for fast initial paint.
+- **Zero-Rerender Activity Tracking (`useIdleLogout.js`)**: Mouse/keyboard listeners use `{ passive: true }`, throttle updates to 1 second, and store timestamps in React refs (`lastActivityRef`) so admin panels do not re-render on pointer movement.
+- **Parallel Data Fetching**: Public pages (`Domains.jsx`, `Projects.jsx`, `Team.jsx`, `JoinUs.jsx`) and admin screens (`Dashboard.jsx`, `ApplicationsAdmin.jsx`) batch independent Supabase calls using `Promise.all(...)`.
+- **Bundle Size Note**: Routes in `src/App.jsx` are currently imported eagerly, producing a single JS bundle (`> 500 kB` minified Vite warning). Dynamic `React.lazy()` code splitting can be introduced later if initial load optimization is needed.
