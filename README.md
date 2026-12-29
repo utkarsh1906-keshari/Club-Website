@@ -494,3 +494,20 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
 | [`vercel.json`](vercel.json) | Vercel platform routing | Rewrites `/(.*)` -> `/index.html`; injects `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` headers |
 | [`render.yaml`](render.yaml) | Render static blueprint | Runs `npm run build`, publishes `./dist`, adds `/*` -> `/index.html` rewrite and matching security headers |
 | [`.gitignore`](.gitignore) | Version control exclusions | Ignores `node_modules`, `dist`, `dist-ssr`, `*.local`, `.env`, `.env.*` while tracking `!.env.example` |
+
+---
+
+## 📖 User Guide (Visitors & Student Applicants)
+
+1. **Exploring Club Domains & Projects**:
+   - Open `/domains` and click any technical division card (**AI & Machine Learning**, **VLSI**, **Robotics & IoT**, **Drone Technology**) to inspect focus areas, toolchains, and linked domain projects.
+   - Visit `/projects` to filter builds by domain or search by project title, technology tag, or team member name.
+   - Use the top navbar search icon (`Search`) to jump quickly to matching sections using keywords (`event`, `project`, `team`, `domain`, `join`).
+2. **Registering for Workshops & Hackathons**:
+   - Navigate to `/events` and filter by category (`All`, `Bootcamp`, `Competition`, `Workshop`, `Hackathon`).
+   - Open registration on an active upcoming event, choose **Solo** or **Team** (hackathons default to `Team`), complete your student details, and save the generated confirmation code (`ABES-EVT-XXXXXX`).
+3. **Applying via the Join Us Portal**:
+   - Open `/join` to check whether the active recruitment cycle is open and view the deadline formatted in IST (`Asia/Kolkata`).
+   - Complete the active form fields (using your `@abes.ac.in` email where recommended) and submit once per cycle.
+4. **Switching Light & Dark Themes**:
+   - Click the sun/moon icon in the navbar (or inside the mobile drawer) to toggle between light and dark themes across public pages.
