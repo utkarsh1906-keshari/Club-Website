@@ -529,3 +529,10 @@ The Admin Control Center uses route-level and UI-level Role-Based Access Control
 | `/admin/announcements` | `AnnouncementsAdmin.jsx` | `super_admin`, `social_media` | Publish, edit, toggle active status, and set expiration dates for club notices |
 | `/admin/users` | `UsersAdmin.jsx` | `super_admin` only | Manage `admin_users` records, roles, `domain_scope`, and active status |
 | `/admin/settings` | `SettingsAdmin.jsx` | `super_admin` only | Inspect Supabase connection state and edit `recruitment_cycles` parameters |
+
+### Session Timeout & Multi-Tab Logout (`useIdleLogout`)
+- **Inactivity Tracking (`src/hooks/useIdleLogout.js`)**: Mounted once inside `AdminLayout.jsx` (`IDLE_MS = 30 * 60 * 1000`, `WARNING_MS = 60 * 1000`) and active only when `isAuthenticated` is true.
+- **Zero-Rerender Activity Listeners**: Listens passively (`{ passive: true }`) to `mousemove`, `mousedown`, `keydown`, `scroll`, `touchstart`, and `click`, throttled to once per second using React refs.
+- **Countdown Warning Banner**: Displays an accessible alert (`role="alert"`, `aria-live="polite"`) in the final 60 seconds with a **Stay logged in** button.
+- **Sleep / Background Tab Guard**: Listens to `visibilitychange`; if a laptop wakes or tab regains focus after `IDLE_MS`, logout executes immediately.
+- **Client-Side Redirect & Multi-Tab Sync**: Navigates to `/admin?reason=idle` (displaying *"You were logged out because of inactivity. Please log in again."*) and clears all open admin tabs simultaneously via `supabase.auth.onAuthStateChange` (`SIGNED_OUT`).
