@@ -476,3 +476,9 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 4. Deploy. Subsequent pushes to `main` will automatically trigger fresh builds.
+
+### Post-Deployment Verification Checklist
+1. Confirm `/events` and `/join` fetch live Supabase rows instead of `DEV` mock records.
+2. Verify `/admin` prompts with the Supabase Auth login screen and rejects non-admin accounts (`You are not an admin`).
+3. Ensure no legacy `VITE_*_PASSKEY` variables remain in your hosting provider's Environment Variables panel.
+4. Reload a nested route directly (e.g., `/domains?domain=drone-tech` or `/admin/events`) to verify SPA fallback rewrites return HTTP `200`.
