@@ -225,6 +225,20 @@ const { data, error } = await supabase
   .maybeSingle();
 ```
 
+### Input Validation & Database Constraints
+- **Event Registrations (`Events.jsx` & `eventRegistrationsService`)**:
+  - `full_name`: 2–100 trimmed characters.
+  - `email`: Normalized to lowercase; validated via `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`; unique per `(event_id, lower(email))`.
+  - `phone`: Validated via `/^[+]?[\d\s-]{7,20}$/`.
+  - `roll_no`: 3–30 characters client-side (`2–50` PostgreSQL CHECK constraint).
+  - `team_size`: Integer `1–20` when `participation_type === 'Team'` (forced to `1` for `Solo`).
+- **Recruitment Applications (`JoinUs.jsx` & `applicationsService`)**:
+  - `name`: 2–100 trimmed characters.
+  - `email`: Valid email format; unique per `(lower(email), cycle_id)`; UI gently recommends `@abes.ac.in`.
+  - `student_id`: 3–30 characters client-side (`2–50` PostgreSQL CHECK constraint).
+  - `reason`: 10–2000 characters client-side (`5–5000` PostgreSQL CHECK constraint).
+  - Deadline cutoffs are evaluated against `23:59:59.999+05:30` (**Asia/Kolkata IST**).
+
 ---
 
 ## 🔐 Security Architecture
