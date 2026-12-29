@@ -556,7 +556,10 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
    - Open `/join` to check whether the active recruitment cycle is open and view the deadline formatted in IST (`Asia/Kolkata`).
    - Within 3 days of the IST deadline, `JoinUs.jsx` automatically surfaces an **applications closing soon** status indicator.
    - Renders active questions dynamically from `DEFAULT_FORM_QUESTIONS` (`name`, `email`, `studentId`, `branch`, `year`, `domain`, `role`, `portfolio`, `reason`) plus any administrator-added custom fields (`custom_answers` JSON object), and verifies cached local `drc_applied_<cycle_id>` status against `checkEmailExists()`.
-4. **Switching Light & Dark Themes**:
+4. **Browsing the Team Directory (`/team`)**:
+   - Members are fetched ordered by ascending `sort_order` (`membersService.getAll()`) and grouped into **Club Leadership** (`leadership`), **Technical Domain Leads** (`technical`), **Creative & Management Team** (`management`), plus any custom categories added via `teamCategoriesService`.
+   - Profile photos automatically fall back to `/club-emblem.png` if an external image URL fails to load.
+5. **Switching Light & Dark Themes**:
    - Click the sun/moon icon in the navbar (or inside the mobile drawer) to toggle between light and dark themes across public pages.
 
 ---
