@@ -554,7 +554,8 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
    - While the registration modal (`Events.jsx`) is open, document body scrolling is locked (`overflow: hidden`) and pressing `Escape` dismisses the modal cleanly.
 3. **Applying via the Join Us Portal**:
    - Open `/join` to check whether the active recruitment cycle is open and view the deadline formatted in IST (`Asia/Kolkata`).
-   - Complete the active form fields (using your `@abes.ac.in` email where recommended) and submit once per cycle.
+   - Within 3 days of the IST deadline, `JoinUs.jsx` automatically surfaces an **applications closing soon** status indicator.
+   - Renders active questions dynamically from `DEFAULT_FORM_QUESTIONS` (`name`, `email`, `studentId`, `branch`, `year`, `domain`, `role`, `portfolio`, `reason`) plus any administrator-added custom fields (`custom_answers` JSON object), and verifies cached local `drc_applied_<cycle_id>` status against `checkEmailExists()`.
 4. **Switching Light & Dark Themes**:
    - Click the sun/moon icon in the navbar (or inside the mobile drawer) to toggle between light and dark themes across public pages.
 
