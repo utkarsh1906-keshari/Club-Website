@@ -68,6 +68,33 @@ Managing an active technical engineering club with multiple specialized vertical
 
 ---
 
+## 🏗️ Architecture Overview
+
+The application follows a **Backend-as-a-Service (BaaS) Single-Page Application (SPA)** architecture. All UI rendering, client-side routing, input validation, and session monitoring execute in the user's browser, while persistence, authentication, and authorization are enforced directly by Supabase Cloud.
+
+```mermaid
+flowchart LR
+    User["Visitor / Student Browser"] --> CDN["Static CDN Host (Vercel / Render)"]
+    Admin["Club Admin Browser"] --> CDN
+    CDN --> SPA["React 19 + Vite SPA"]
+
+    subgraph Client["Frontend Layers (src/)"]
+        SPA --> Router["React Router v7 (PublicLayout / AdminLayout)"]
+        Router --> AuthCtx["AuthContext + ProtectedRoute"]
+        Router --> DataSvc["dataService.js Abstraction"]
+        AuthCtx --> IdleHook["useIdleLogout (30m timeout)"]
+    end
+
+    DataSvc -->|"Public Read / Validated Insert (Anon Key)"| PostgREST["Supabase PostgREST API"]
+    AuthCtx -->|"signInWithPassword / onAuthStateChange"| SupaAuth["Supabase Auth (JWT)"]
+    DataSvc -->|"Authenticated CRUD (JWT)"| PostgREST
+    PostgREST --> PG["PostgreSQL + Row Level Security (RLS)"]
+    SupaAuth --> PG
+    DataSvc -.->|"DEV fallback only"| LocalStorage["Browser localStorage Cache"]
+```
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, React Router DOM v7
