@@ -132,6 +132,8 @@ flowchart LR
 
 The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictMode` and mounts `<App />`:
 
+- **HTML Shell & Metadata (`index.html`)**:
+  - Configures `<title>Drone & Robotics Club - ABES | Student Innovation Hub</title>`, viewport scaling, favicon and Apple touch icon (`/club-emblem.png`), Open Graph (`og:title`, `og:description`, `og:image`, `og:type`), Twitter summary card tags, and preconnected Google Fonts (`Inter` weights 300–800 and `Plus Jakarta Sans` weights 400–800).
 - **Provider & Routing Hierarchy (`src/App.jsx`)**:
   - `AuthProvider` wraps `BrowserRouter`, providing session state (`user`, `adminProfile`, `loading`, `isAuthenticated`, `role`, `signIn`, `signOut`) across the application.
   - `ErrorBoundary` wraps `<Routes>` to catch rendering exceptions without crashing the entire portal.
