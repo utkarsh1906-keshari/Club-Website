@@ -289,6 +289,9 @@ const { data, error } = await supabase
 - **Public Write Isolation**: Anonymous users have `INSERT`-only rights on `event_registrations` and `applications` (with no `SELECT`, `UPDATE`, or `DELETE`), preventing leakage of applicant emails, phone numbers, or roll numbers.
 - **Active Admin Verification**: Every session restoration (`getSession`), auth state change (`onAuthStateChange`), and sign-in checks `public.admin_users` for `is_active = true`, automatically signing out deactivated or unprivileged users.
 - **HTTP Security Headers**: Applied consistently across both [`vercel.json`](vercel.json) and [`render.yaml`](render.yaml).
+- **Session Lifecycle (`src/context/AuthContext.jsx`)**:
+  - Clears any legacy `drc_admin_session` keys from `localStorage` and `sessionStorage` on initialization and `signOut()`.
+  - Subscribes to `supabase.auth.onAuthStateChange` for `SIGNED_OUT`, `SIGNED_IN`, and `TOKEN_REFRESHED` events, keeping `isAuthenticated` (`!!user && !!adminProfile`) synchronized across open tabs.
 
 ---
 
