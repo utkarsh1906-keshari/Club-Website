@@ -611,3 +611,13 @@ npm run preview
 - **Zero-Rerender Activity Tracking (`useIdleLogout.js`)**: Mouse/keyboard listeners use `{ passive: true }`, throttle updates to 1 second, and store timestamps in React refs (`lastActivityRef`) so admin panels do not re-render on pointer movement.
 - **Parallel Data Fetching**: Public pages (`Domains.jsx`, `Projects.jsx`, `Team.jsx`, `JoinUs.jsx`) and admin screens (`Dashboard.jsx`, `ApplicationsAdmin.jsx`) batch independent Supabase calls using `Promise.all(...)`.
 - **Bundle Size Note**: Routes in `src/App.jsx` are currently imported eagerly, producing a single JS bundle (`> 500 kB` minified Vite warning). Dynamic `React.lazy()` code splitting can be introduced later if initial load optimization is needed.
+
+---
+
+## 💡 Use Cases
+
+- **Annual & Round-Based Club Inductions**: Super administrators and domain leads launch recruitment rounds, customize application questions, track incoming candidates (`New` -> `Under Review` -> `Accepted` / `Rejected`), and close drives cleanly on IST deadlines.
+- **Bootcamp, Workshop & Hackathon Registrations**: Event coordinators publish workshops (*Drone & Robotics Bootcamp*, *Circuit Bid*, *FPV Drone Assembly*, *RobotoHack*) and collect Solo or Team entries with instant confirmation pass codes.
+- **Technical Domain & Project Recruiting Showcase**: Prospective 1st- and 2nd-year engineering students explore real club builds across AI/ML, VLSI, Robotics & IoT, and Drone Tech before choosing a vertical.
+- **Leadership & Faculty Roster Publishing**: Media leads maintain categorized profiles for the Faculty Coordinator (`leadership`), domain heads (`technical`), and operations leads (`management`).
+- **Time-Sensitive Campus Notices**: Active announcement banners on the home page direct visitors directly to `/join` or `/events`.
