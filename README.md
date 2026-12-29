@@ -156,8 +156,9 @@ The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictM
     - At `@media (max-width: 640px)`, forces `input, select, textarea { font-size: 16px !important; }` to stop iOS Safari auto-zoom on focus and guarantees a `44px` minimum button height (`.btn`).
     - Provides `.table-responsive` touch-scrolling wrappers and applies `env(safe-area-inset-left)` / `env(safe-area-inset-right)` via `@supports (padding: max(0px))`.
 - **Reusable Client-Side Image Handling (`src/components/ImageUpload.jsx`)**:
-  - Supports device drag-and-drop uploads, URL inputs, and preset galleries.
-  - Compresses uploaded images in-browser via HTML5 `<canvas>` (`maxDim` 600px for circle avatars, 1000px for banners; WebP/JPEG quality `0.82`) and converts Google Drive/Dropbox share URLs via `normalizeImageUrl`.
+  - Supports three input modes: drag-and-drop / native file picker (`accept="image/*"`), direct web URL entry (with `Enter`-key submission), and an optional club preset photo picker.
+  - Compresses uploaded images in-browser via HTML5 `<canvas>` (`maxDim` 600px for `circle` avatars, 1000px for `rectangle` banners; WebP quality `0.82` with JPEG fallback) and converts Google Drive/Dropbox share URLs via `normalizeImageUrl`.
+  - Renders verified thumbnails with `onError` fallback protection and one-click replacement or removal controls.
 
 ---
 
