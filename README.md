@@ -649,3 +649,13 @@ npm run preview
 | Submission rejected with duplicate error (`23505`) | Same lowercased email already registered for that `event_id` or `cycle_id`. | This is expected unique-index behavior; start a fresh round for new drives if needed. |
 | Blank or 404 page when reloading `/admin` or `/domains` in production | Static host lacks SPA fallback rewrite rules. | Verify [`vercel.json`](vercel.json) or [`render.yaml`](render.yaml) rewrite rules are active. |
 | Google Drive / Dropbox image link fails to preview | Direct viewer URLs return HTML instead of raw image bytes. | Paste the link via `ImageUpload` / admin form—`normalizeImageUrl()` converts Drive & Dropbox links automatically—or upload the file directly. |
+
+---
+
+## ⚠️ Current Limitations
+
+- **Contact Page Form (`src/pages/Contact.jsx`)**: Currently toggles a local confirmation state (`setFormSent(true)`) in the browser and does not yet persist messages to a Supabase table or trigger an email relay.
+- **Browser-Local Customizations**: Dynamic custom team categories (`teamCategoriesService`) and custom recruitment form questions (`recruitment_form_questions` in `dataService.js`) are stored in `localStorage` rather than dedicated database columns/tables, so custom additions made in one admin browser do not automatically sync across all devices.
+- **No Automated Test Suite**: Verification relies on `oxlint` (`npm run lint`), production builds (`npm run build`), and manual browser checks rather than automated unit or end-to-end tests.
+- **Unchunked JS Bundle**: All public and admin views are eagerly imported in `src/App.jsx`, generating a single JS bundle (`> 500 kB`).
+- **Base64 Image Storage**: Device uploads via `ImageUpload.jsx` store compressed data URIs directly in record `image_url` fields rather than uploading to Supabase Storage buckets.
