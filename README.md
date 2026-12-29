@@ -421,6 +421,22 @@ The PostgreSQL schema ([`supabase_schema.sql`](supabase_schema.sql)) and hardeni
 | `announcements` | `id` (`UUID`) | `title`, `content`, `badge`, `link_url`, `is_active`, `expires_at` | Filtered by `is_active = true` publicly |
 | `admin_users` | `id` (`UUID`) | `auth_user_id` (`UUID`), `name`, `email` (`UNIQUE`), `role` (`super_admin` \| `domain_lead` \| `social_media` \| `event_manager`), `domain_scope`, `is_active` | `domain_scope` -> `domains(id) ON DELETE SET NULL` |
 
+### Row Level Security (RLS) Functions & Policies
+[`supabase_security_fix.sql`](supabase_security_fix.sql) replaces permissive legacy policies with role-scoped policies powered by two `SECURITY DEFINER` SQL helpers (`SET search_path = public`):
+- `public.get_current_admin_role()`: Returns the active `role` for `auth.uid()` from `public.admin_users`.
+- `public.is_admin()`: Returns `true` if `auth.uid()` maps to an active row in `public.admin_users`.
+
+| Table | Anonymous / Public Policy | Authenticated Admin Policy |
+| :--- | :--- | :--- |
+| `domains`, `projects` | `SELECT` all (`rls_domains_select`, `rls_projects_select`) | `ALL` for `super_admin`, `domain_lead` |
+| `events` | `SELECT` all (`rls_events_select`) | `ALL` for `super_admin`, `event_manager` |
+| `event_registrations` | `INSERT` only if linked event has `registration_open = true AND is_past = false`; **no public `SELECT`** | `ALL` for `super_admin`, `event_manager` |
+| `members` | `SELECT` all (`rls_members_select`) | `ALL` for `super_admin`, `social_media` |
+| `recruitment_cycles` | `SELECT` all (`rls_cycles_select`) | `ALL` for `super_admin` only |
+| `applications` | `INSERT` only if cycle has `is_active = true AND (deadline IS NULL OR deadline >= CURRENT_DATE)`; **no public `SELECT`** | `ALL` for `super_admin`, `domain_lead` |
+| `announcements` | `SELECT` where `is_active = true` (`rls_announcements_select`) | `ALL` for `super_admin`, `social_media` |
+| `admin_users` | None | `SELECT` self (`auth_user_id = auth.uid()`); `ALL` for `super_admin` |
+
 ---
 
 ## 🚢 Vercel & Render Deployment
