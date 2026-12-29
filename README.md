@@ -728,3 +728,16 @@ Potential technical enhancements directly aligned with the current codebase arch
 - **Ms. Unnati Mehta** (*Assistant Professor, Dept. of ECE & Faculty Coordinator*) — Academic mentorship, administrative guidance, and oversight of club initiatives.
 - **DRC Executive Council & Domain Leads** — Technical leadership across AI & Machine Learning, VLSI, Robotics & IoT, Drone Technology, Events, Outreach, and Media.
 - **Open-Source Ecosystem** — Built with React, Vite, React Router, Supabase (`@supabase/supabase-js`), Lucide React icons, and Oxlint.
+
+---
+
+## 📄 License, Repository & Contact Information
+
+### License Status
+No standalone `LICENSE` file is currently present in the repository, and [`package.json`](package.json) declares `"private": true`. All source code, institutional branding, and club photography belong to the **Drone & Robotics Club — ABES Engineering College** unless explicitly licensed otherwise by the maintainers.
+
+### Repository & Club Contact
+- **GitHub Repository**: https://github.com/utkarsh1906-keshari/Club-Website
+- **Official Email**: `contact@droneandrobotics.club`
+- **Lab & Flight Cage**: Robotics Innovation Hub, Lab 304, Aerospace & ECE Block, ABES Engineering College, Ghaziabad
+- **Open Lab Hours**: Fridays at 4:00 PM (as listed on `/contact`)
