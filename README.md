@@ -536,3 +536,22 @@ The Admin Control Center uses route-level and UI-level Role-Based Access Control
 - **Countdown Warning Banner**: Displays an accessible alert (`role="alert"`, `aria-live="polite"`) in the final 60 seconds with a **Stay logged in** button.
 - **Sleep / Background Tab Guard**: Listens to `visibilitychange`; if a laptop wakes or tab regains focus after `IDLE_MS`, logout executes immediately.
 - **Client-Side Redirect & Multi-Tab Sync**: Navigates to `/admin?reason=idle` (displaying *"You were logged out because of inactivity. Please log in again."*) and clears all open admin tabs simultaneously via `supabase.auth.onAuthStateChange` (`SIGNED_OUT`).
+
+---
+
+## 🖼️ Screenshots & Visual Assets
+
+Verified club photography and emblem assets bundled in [`public/`](public/) and [`public/abes/`](public/abes/) power the public portal and default event/domain previews:
+
+| Asset Path | Usage in Portal |
+| :--- | :--- |
+| [`public/club-emblem.png`](public/club-emblem.png) | Navbar crest, Footer emblem, Admin login/sidebar brand, image fallback |
+| [`public/college-logo.png`](public/college-logo.png) | ABES Engineering College co-branding in Home Hero & Footer |
+| [`public/abes/banner.webp`](public/abes/banner.webp) | Hero visual banner asset |
+| [`public/abes/bootcamp.webp`](public/abes/bootcamp.webp) | Drone & Robotics Bootcamp card & Drone Tech domain artwork |
+| [`public/abes/circuit-bid.webp`](public/abes/circuit-bid.webp) | Circuit Bid competition & VLSI domain artwork |
+| [`public/abes/fpv-assembly.webp`](public/abes/fpv-assembly.webp) | FPV Drone Assembly Workshop & Fixed-Wing UAV showcase |
+| [`public/abes/proteus-simulink.webp`](public/abes/proteus-simulink.webp) | Proteus & Simulink Masterclass & AI/ML domain artwork |
+| [`public/abes/robotohack.webp`](public/abes/robotohack.webp) | RobotoHack 48-hour hackathon showcase poster |
+
+*Note: Dedicated rendered page screenshots are not yet committed in the repository. To preview live pages locally, start `npm run dev` and inspect `/`, `/domains`, `/events`, `/join`, and `/admin`.*
