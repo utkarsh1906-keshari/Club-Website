@@ -131,6 +131,20 @@ The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictM
 
 ---
 
+## ⚙️ Backend & BaaS Architecture
+
+Instead of maintaining a custom Node/Express or Python server, the project relies on **Supabase** as a managed **Backend-as-a-Service (BaaS)** platform:
+
+- **Singleton Client (`src/lib/supabaseClient.js` & `src/lib/supabase.js`)**:
+  - Instantiates a single `createClient(supabaseUrl, supabaseAnonKey, ...)` instance when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured and do not contain the placeholder `your-project-id`.
+  - Auth settings preserve default browser persistence (`persistSession: true`, `autoRefreshToken: true`, `detectSessionInUrl: true`).
+  - If credentials are missing, `supabase` evaluates to `null` (with a console warning in `DEV` mode only).
+- **Environment-Aware Data Layer (`src/lib/dataService.js`)**:
+  - **Production (`import.meta.env.PROD`)**: Operates strictly against PostgreSQL through Supabase. Filters out any legacy demo IDs (`proj-*`, `event-*`, `mem-*`, `ann-*`, `isDemo`) and throws explicit errors if Supabase is unavailable or rejects a request.
+  - **Local Development (`import.meta.env.DEV`)**: Gracefully falls back to seeded club datasets (`SEED_DOMAINS`, `SEED_PROJECTS`, `SEED_EVENTS`, `SEED_MEMBERS`, `SEED_RECRUITMENT_CYCLE`, `SEED_APPLICATIONS`, `SEED_ANNOUNCEMENTS`) cached under `drc_*` keys in `localStorage` when Supabase is unconfigured or unreachable.
+
+---
+
 ## 🔐 Security Architecture
 
 - **Supabase Authentication**: Admins authenticate securely via email and password using `supabase.auth.signInWithPassword`.
