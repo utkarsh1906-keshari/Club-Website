@@ -8,6 +8,22 @@
 
 Official web portal and administrative management system for the **Drone & Robotics Club** at **ABES Engineering College, Ghaziabad** (*"Exploring the Sky, Advancing Robotics"*).
 
+<details>
+<summary><strong>📑 Table of Contents</strong></summary>
+
+- [Overview](#-overview) · [Problem Statement](#-problem-statement) · [Project Objectives](#-project-objectives) · [Key Features](#-key-features)
+- [Architecture Overview](#️-architecture-overview) · [Tech Stack](#️-tech-stack) · [Frontend Architecture](#-frontend-architecture) · [Backend & BaaS Architecture](#️-backend--baas-architecture)
+- [API & Data Service Reference](#-api--data-service-reference) · [Security Architecture](#-security-architecture)
+- [Getting Started & Setup](#-getting-started--setup) · [Creating the First Super Administrator](#-creating-the-first-super-administrator) · [Local Development](#-local-development) · [Project Directory Structure](#-project-directory-structure)
+- [Database Documentation](#️-database-documentation) · [Cloud Infrastructure & Deployment Architecture](#️-cloud-infrastructure--deployment-architecture) · [Vercel & Render Deployment](#-vercel--render-deployment) · [Configuration Guide](#️-configuration-guide)
+- [User Guide (Visitors & Student Applicants)](#-user-guide-visitors--student-applicants) · [Dashboard Documentation (`/admin`)](#-dashboard-documentation-admin) · [Screenshots & Visual Assets](#️-screenshots--visual-assets)
+- [Error Handling & Resilience](#️-error-handling--resilience) · [Testing & Verification](#-testing--verification) · [Performance Considerations](#-performance-considerations)
+- [Use Cases](#-use-cases) · [Operational Workflows](#-operational-workflows) · [Troubleshooting](#-troubleshooting) · [Current Limitations](#️-current-limitations)
+- [Developer Contribution Guide](#-developer-contribution-guide) · [Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq) · [Future Improvements & Roadmap](#️-future-improvements--roadmap)
+- [Acknowledgements](#-acknowledgements) · [License, Repository & Contact Information](#-license-repository--contact-information)
+
+</details>
+
 ---
 
 ## 🚀 Overview
