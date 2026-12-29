@@ -482,3 +482,15 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
 2. Verify `/admin` prompts with the Supabase Auth login screen and rejects non-admin accounts (`You are not an admin`).
 3. Ensure no legacy `VITE_*_PASSKEY` variables remain in your hosting provider's Environment Variables panel.
 4. Reload a nested route directly (e.g., `/domains?domain=drone-tech` or `/admin/events`) to verify SPA fallback rewrites return HTTP `200`.
+
+---
+
+## 🛠️ Configuration Guide
+
+| File | Purpose | Key Settings |
+| :--- | :--- | :--- |
+| [`vite.config.js`](vite.config.js) | Vite bundler config | Enables `@vitejs/plugin-react` for JSX transform and HMR |
+| [`.oxlintrc.json`](.oxlintrc.json) | Static linter rules | Loads `react` and `oxc` plugins; `react/rules-of-hooks: "error"`, `react/only-export-components: "warn"` (`allowConstantExport: true`) |
+| [`vercel.json`](vercel.json) | Vercel platform routing | Rewrites `/(.*)` -> `/index.html`; injects `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` headers |
+| [`render.yaml`](render.yaml) | Render static blueprint | Runs `npm run build`, publishes `./dist`, adds `/*` -> `/index.html` rewrite and matching security headers |
+| [`.gitignore`](.gitignore) | Version control exclusions | Ignores `node_modules`, `dist`, `dist-ssr`, `*.local`, `.env`, `.env.*` while tracking `!.env.example` |
