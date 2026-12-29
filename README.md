@@ -292,6 +292,10 @@ const { data, error } = await supabase
 - **Session Lifecycle (`src/context/AuthContext.jsx`)**:
   - Clears any legacy `drc_admin_session` keys from `localStorage` and `sessionStorage` on initialization and `signOut()`.
   - Subscribes to `supabase.auth.onAuthStateChange` for `SIGNED_OUT`, `SIGNED_IN`, and `TOKEN_REFRESHED` events, keeping `isAuthenticated` (`!!user && !!adminProfile`) synchronized across open tabs.
+- **Route Guard States (`src/components/ProtectedRoute.jsx`)**:
+  - While `loading` is true, renders a centered `"Verifying security session..."` state so unverified content never flashes.
+  - When `!user || !adminProfile`, renders `<AdminLogin />` directly in place of the protected admin shell.
+  - Enforces `allowedRoles` per nested `/admin/*` route while granting `super_admin` unrestricted access, displaying an **Access Restricted** card with a dashboard return link for unauthorized roles.
 
 ---
 
