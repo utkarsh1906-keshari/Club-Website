@@ -511,3 +511,21 @@ The system runs on a decoupled **edge-cached static frontend + managed cloud bac
    - Complete the active form fields (using your `@abes.ac.in` email where recommended) and submit once per cycle.
 4. **Switching Light & Dark Themes**:
    - Click the sun/moon icon in the navbar (or inside the mobile drawer) to toggle between light and dark themes across public pages.
+
+---
+
+## 🧭 Dashboard Documentation (`/admin`)
+
+The Admin Control Center uses route-level and UI-level Role-Based Access Control (`ProtectedRoute.jsx` + `AdminLayout.jsx`):
+
+| Route | Component | Allowed Roles | Key Operations |
+| :--- | :--- | :--- | :--- |
+| `/admin` | `Dashboard.jsx` | All verified admins | View counts (Events, Projects, Members, Applications, `New` badge), review recent applicants, update status inline |
+| `/admin/events` | `EventsAdmin.jsx` | `super_admin`, `event_manager` | Create/edit/delete events, toggle `registration_open`/`is_past`, inspect participant rosters, restore default events in `DEV` |
+| `/admin/projects` | `ProjectsAdmin.jsx` | `super_admin`, `domain_lead` | Manage projects per domain, set tech tags, team lists, GitHub/demo links, and `featured` status |
+| `/admin/team` | `TeamAdmin.jsx` | `super_admin`, `social_media` | Add/edit/sort club members across `leadership`, `technical`, `management`, or custom categories |
+| `/admin/domains` | `DomainsAdmin.jsx` | `super_admin`, `domain_lead` | Edit domain lead names, badges, focus areas, technologies, and banner visuals |
+| `/admin/applications` | `ApplicationsAdmin.jsx` | `super_admin`, `domain_lead` | Open/close recruitment portal, start new rounds, toggle/add custom questions, filter and review applications |
+| `/admin/announcements` | `AnnouncementsAdmin.jsx` | `super_admin`, `social_media` | Publish, edit, toggle active status, and set expiration dates for club notices |
+| `/admin/users` | `UsersAdmin.jsx` | `super_admin` only | Manage `admin_users` records, roles, `domain_scope`, and active status |
+| `/admin/settings` | `SettingsAdmin.jsx` | `super_admin` only | Inspect Supabase connection state and edit `recruitment_cycles` parameters |
