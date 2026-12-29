@@ -288,7 +288,17 @@ VITE_APP_DESCRIPTION="Official website for Drone & Robotics Club - ABES Engineer
 VITE_APP_URL=http://localhost:5173
 VITE_CONTACT_EMAIL=contact@droneandrobotics.club
 ```
-*(Never commit `.env` or paste database service keys into client-side code.)*
+
+| Variable | Required | Used In | Description |
+| :--- | :--- | :--- | :--- |
+| `VITE_SUPABASE_URL` | Yes (Prod) | `src/lib/supabaseClient.js`, `SettingsAdmin.jsx` | Base HTTPS URL of your Supabase project (`Project Settings -> API`). Placeholder `your-project-id` disables live DB client initialization. |
+| `VITE_SUPABASE_ANON_KEY` | Yes (Prod) | `src/lib/supabaseClient.js` | Public anonymous client key safe for browser bundling when PostgreSQL RLS is properly configured. |
+| `VITE_APP_TITLE` | Optional | `.env.example`, `render.yaml` | Application display title metadata for hosting environments. |
+| `VITE_APP_DESCRIPTION` | Optional | `.env.example`, `render.yaml` | Short portal description used by deployment environments. |
+| `VITE_APP_URL` | Optional | `.env.example` | Canonical application URL (`http://localhost:5173` locally). |
+| `VITE_CONTACT_EMAIL` | Optional | `.env.example` | Official club contact email (`contact@droneandrobotics.club`). |
+
+*(Never commit `.env` or paste database `service_role` keys into client-side code. All `VITE_*` variables are bundled statically into browser output by Vite at build time, and legacy `VITE_*_PASSKEY` variables must be deleted per `SETUP_ORDER.md`.)*
 
 ### 3. Database Migration & Security Setup
 To configure the PostgreSQL schema and security policies:
