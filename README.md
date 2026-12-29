@@ -1,18 +1,24 @@
 # Drone & Robotics Club (DRC) — ABES Engineering College
 
-Official web portal and administrative management system for the **Drone & Robotics Club** at ABES Engineering College, Ghaziabad.
+![React](https://img.shields.io/badge/React-19.2.8-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.2.2-646CFF?logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React%20Router-7.18.3-CA4245?logo=reactrouter&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%26%20Auth-3ECF8E?logo=supabase&logoColor=white)
+![Oxlint](https://img.shields.io/badge/Linter-Oxlint%201.79-black)
+
+Official web portal and administrative management system for the **Drone & Robotics Club** at **ABES Engineering College, Ghaziabad** (*"Exploring the Sky, Advancing Robotics"*).
 
 ---
 
 ## 🚀 Overview
 
-The Drone & Robotics Club website provides a platform for collegiate engineering innovation, project showcases, bootcamp registrations, domain research exploration, and student recruitment drives. 
+The Drone & Robotics Club (DRC) portal serves as the unified digital hub for collegiate engineering innovation at ABES Engineering College (Estd. 2000). It connects students, faculty mentors, and domain leads around a single platform for exploring technical research verticals, showcasing hardware/software projects, registering for workshops and hackathons, submitting membership induction applications, and administering club operations securely.
 
 ### Key Capabilities
-- **Public Showcase**: Technical domain portfolios (AI/ML, VLSI, Robotics & IoT, Drone Tech), project repositories, and leadership profiles.
-- **Event Registrations**: Real-time event registrations with validated capacity limits, automated pass generation, and past event archives.
-- **Student Induction Portal**: Configurable recruitment cycles, custom dynamic questionnaires, and application status tracking.
-- **Admin Control Center (`/admin`)**: Role-based administration protected by Supabase Authentication and PostgreSQL Row Level Security (RLS).
+- **Public Showcase**: Technical domain portfolios (AI & Machine Learning, VLSI, Robotics & IoT, Drone Technology), project repositories, club announcements, and leadership profiles.
+- **Event Registrations**: Solo and team event registrations validated against database constraints, generating confirmation reference codes (`ABES-EVT-XXXXXX`) and enforcing closed/past-event cutoffs.
+- **Student Induction Portal**: Configurable recruitment cycles with IST-aware deadlines, dynamic questionnaires, duplicate-application protection, and status tracking.
+- **Admin Control Center (`/admin`)**: Role-based administration protected by Supabase Authentication, PostgreSQL Row Level Security (RLS), and automatic inactivity session timeouts.
 
 ---
 
