@@ -140,6 +140,10 @@ The React frontend boots in [`src/main.jsx`](src/main.jsx) inside `React.StrictM
   - Two distinct layout shells separate visitor and administrative concerns:
     - **`PublicLayout` (`src/layouts/PublicLayout.jsx`)**: Renders the persistent `Navbar`, `<main><Outlet /></main>`, and `Footer` across `/`, `/about`, `/domains`, `/projects`, `/events`, `/team`, `/join`, and `/contact`.
     - **`AdminLayout` (`src/layouts/AdminLayout.jsx`)**: Guarded by `<ProtectedRoute>` on `/admin`, rendering the role-filtered sidebar, management topbar, inactivity warning banner, and child admin routes. Any unknown path (`*`) redirects to `/`.
+- **Navigation, Search Routing & Footer (`src/components/Navbar.jsx`, `Footer.jsx`)**:
+  - `Navbar` manages sticky links (`About`, `Domains`, `Projects`, `Events`, `Team`, `Join Us`), automatically closes drawers/search overlays on route transitions or `Escape`, and persists theme selection (`light` / `dark`) in `localStorage.theme` + `document.documentElement[data-theme]`.
+  - Quick search routes keyword queries directly to relevant sections: `event`/`bootcamp`/`workshop` -> `/events`, `project`/`drone`/`rover` -> `/projects`, `team`/`lead`/`member` -> `/team`, `domain`/`ai`/`vlsi` -> `/domains`, `join`/`apply`/`recruit` -> `/join` (defaulting to `/projects`).
+  - `Footer` renders dual ABES + Club emblems, domain deep-links, direct mailto (`contact@droneandrobotics.club`), social links, and an entry link to `/admin`.
 - **Design System & Theming (`src/index.css`)**:
   - Built using vanilla CSS custom properties (`--color-bg-base`, `--color-bg-surface`, `--color-primary`, `--shadow-*`, `--radius-*`) with `[data-theme="dark"]` overrides toggled from `Navbar.jsx` and persisted in `localStorage`.
   - Uses `Inter` and `Plus Jakarta Sans` loaded via Google Fonts in `index.html`.
