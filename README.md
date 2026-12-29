@@ -145,6 +145,30 @@ Instead of maintaining a custom Node/Express or Python server, the project relie
 
 ---
 
+## 📡 API & Data Service Reference
+
+All database interactions are encapsulated in [`src/lib/dataService.js`](src/lib/dataService.js), which communicates with Supabase's PostgREST endpoints using the `supabase` client:
+
+| Service Module | Primary Table | Exported Methods | Access Scope |
+| :--- | :--- | :--- | :--- |
+| `domainsService` | `domains` | `getAll()`, `getById(id)`, `update(id, domainData)` | Public read; `super_admin` / `domain_lead` write |
+| `projectsService` | `projects` | `getAll()`, `getByDomain(domainId)`, `create(project)`, `update(id, projectData)`, `delete(id)` | Public read; `super_admin` / `domain_lead` write |
+| `eventsService` | `events` | `getAll()`, `resetToDefault()`, `create(event)`, `update(id, eventData)`, `delete(id)` | Public read; `super_admin` / `event_manager` write |
+| `eventRegistrationsService` | `event_registrations` | `getAll(eventId)`, `create(registration)` | Public `INSERT` (open events only); `super_admin` / `event_manager` read |
+| `membersService` | `members` | `getAll()`, `create(member)`, `update(id, memberData)`, `delete(id)` | Public read; `super_admin` / `social_media` write |
+| `teamCategoriesService` | `localStorage` + `members` | `getAll()`, `create(name)`, `delete(id)` | Client-side category mapping (`leadership`, `technical`, `management`, custom) |
+| `recruitmentService` | `recruitment_cycles` | `getLatestCycle()`, `getCycleConfig()`, `createCycle()`, `updateCycle()`, `updateCycleConfig()`, `getQuestions()`, `saveQuestions()`, `addQuestion()`, `removeQuestion()`, `toggleQuestion()`, `recreateCycle()` | Public read; `super_admin` write on `recruitment_cycles` |
+| `applicationsService` | `applications` | `getAll(cycleId)`, `checkEmailExists(email, cycleId)`, `create(app)`, `updateStatus(id, status, notes)`, `delete(id)`, `markAllAsReviewed()` | Public `INSERT` (active cycle only); `super_admin` / `domain_lead` read/update |
+| `announcementsService` | `announcements` | `getAll(onlyActive)`, `create(announcement)`, `update(id, data)`, `delete(id)` | Public read (`is_active = true`); `super_admin` / `social_media` write |
+| `statsService` | Aggregated | `getDashboardStats()` | Concurrent counts (`eventsCount`, `projectsCount`, `membersCount`, `applicationsCount`, `newApplicationsCount`) |
+
+### Sanitization & Normalization Helpers
+- `normalizeImageUrl(url)`: Automatically rewrites Google Drive share/open URLs to `https://lh3.googleusercontent.com/d/<ID>`, Dropbox `dl=0` links to `raw=1`, and prepends `https://` to bare domains.
+- `cleanNull(val)` / `cleanArray(val)`: Strips blank whitespace to `null` or clean string arrays before database writes.
+- `sanitizeEvent(evt)`: Normalizes legacy event keys into canonical `events` columns.
+
+---
+
 ## 🔐 Security Architecture
 
 - **Supabase Authentication**: Admins authenticate securely via email and password using `supabase.auth.signInWithPassword`.
