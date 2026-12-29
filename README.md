@@ -636,3 +636,16 @@ npm run preview
 1. **Configure Cycle**: `super_admin` sets the active cycle ID, title, target years, and deadline in `/admin/settings` or toggles the portal open in `/admin/applications`.
 2. **Candidate Submission**: Students submit one application per `(lower(email), cycle_id)` via `/join`, checked against `deadline` at `23:59:59.999+05:30` IST.
 3. **Triage & Review**: `domain_lead` and `super_admin` filter submissions by domain/status, review applicant details, and advance statuses (`New` -> `Under Review` -> `Accepted` / `Rejected`).
+
+---
+
+## 🧯 Troubleshooting
+
+| Symptom / Error | Likely Cause | Resolution |
+| :--- | :--- | :--- |
+| Console error: `Supabase credentials missing or unconfigured` | `.env` is missing, `VITE_SUPABASE_URL` still contains `your-project-id`, or keys weren't injected in Vercel/Render. | Set valid `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then restart `npm run dev` or redeploy. |
+| `"You are not an admin"` right after valid login | User exists in Supabase Auth (`auth.users`) but lacks an active row (`is_active = true`) with matching `auth_user_id` in `public.admin_users`. | Insert/update the user's `auth_user_id` in `public.admin_users` per Step 5 of [`SETUP_ORDER.md`](SETUP_ORDER.md). |
+| Public form returns `Registration/Applications are currently closed` (`42501`) | Event has `is_past = true` or `registration_open = false`, or `recruitment_cycles` is inactive / past `deadline`. | Re-open the event in `/admin/events` or activate/extend the recruitment cycle in `/admin/settings`. |
+| Submission rejected with duplicate error (`23505`) | Same lowercased email already registered for that `event_id` or `cycle_id`. | This is expected unique-index behavior; start a fresh round for new drives if needed. |
+| Blank or 404 page when reloading `/admin` or `/domains` in production | Static host lacks SPA fallback rewrite rules. | Verify [`vercel.json`](vercel.json) or [`render.yaml`](render.yaml) rewrite rules are active. |
+| Google Drive / Dropbox image link fails to preview | Direct viewer URLs return HTML instead of raw image bytes. | Paste the link via `ImageUpload` / admin form—`normalizeImageUrl()` converts Drive & Dropbox links automatically—or upload the file directly. |
