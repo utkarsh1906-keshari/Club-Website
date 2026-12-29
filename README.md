@@ -707,3 +707,15 @@ npm run preview
 <summary><strong>How do I grant admin access to another team lead?</strong></summary>
 <p>First create the user in <strong>Supabase Dashboard -> Authentication -> Users</strong> (with Auto Confirm enabled), then add their matching <code>auth_user_id</code>, email, and role (<code>domain_lead</code>, <code>event_manager</code>, <code>social_media</code>, or <code>super_admin</code>) into <code>public.admin_users</code>.</p>
 </details>
+
+---
+
+## 🗺️ Future Improvements & Roadmap
+
+Potential technical enhancements directly aligned with the current codebase architecture:
+
+- **Route-Based Code Splitting**: Convert static `/admin/*` imports in [`src/App.jsx`](src/App.jsx) to `React.lazy()` + `<Suspense>` to reduce the main bundle size below Vite's 500 kB warning threshold.
+- **Persistent Contact Inquiries**: Connect [`src/pages/Contact.jsx`](src/pages/Contact.jsx) to a dedicated Supabase `inquiries` table or serverless email endpoint instead of client-only confirmation state.
+- **Database-Synced Recruitment Questions & Team Categories**: Persist custom form builder schemas (`questions`) and custom member categories in PostgreSQL rather than browser `localStorage`.
+- **Supabase Storage Integration**: Upload compressed images from [`src/components/ImageUpload.jsx`](src/components/ImageUpload.jsx) to Supabase Storage buckets instead of storing base64 data URIs inside database text columns.
+- **Automated Testing Suite**: Add component/service unit tests and Playwright end-to-end checks covering RLS rejections, duplicate checks, and admin idle-timeout transitions.
