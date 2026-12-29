@@ -405,6 +405,24 @@ Club-Website/
 
 ---
 
+## 🗄️ Database Documentation
+
+The PostgreSQL schema ([`supabase_schema.sql`](supabase_schema.sql)) and hardening migration ([`supabase_security_fix.sql`](supabase_security_fix.sql)) define **9 core tables** in the `public` schema:
+
+| Table | Primary Key | Key Columns & Constraints | Relationships |
+| :--- | :--- | :--- | :--- |
+| `domains` | `id` (`TEXT`) | `name`, `lead_name`, `badge`, `description`, `focus_areas` (`JSONB`), `technologies` (`JSONB`), `image_url` | Referenced by `projects`, `members`, `admin_users` |
+| `projects` | `id` (`UUID`) | `domain_id`, `title`, `description`, `technologies` (`TEXT[]`), `team_members` (`TEXT[]`), `github_url`, `demo_url`, `featured` | `domain_id` -> `domains(id) ON DELETE CASCADE` |
+| `events` | `id` (`UUID`) | `title`, `category`, `event_date`, `time`, `venue`, `highlights` (`TEXT[]`), `is_past`, `registration_open`, `registration_url` | Referenced by `event_registrations` |
+| `event_registrations` | `id` (`UUID`) | `event_id`, `full_name` (2–100), `email`, `phone` (7–25), `roll_no` (2–50), `branch`, `year`, `participation_type`, `team_size` (1–20); unique index `idx_unique_event_registration` on `(event_id, lower(email))` | `event_id` -> `events(id) ON DELETE CASCADE` |
+| `members` | `id` (`UUID`) | `name`, `role`, `designation`, `category` (`leadership` \| `technical` \| `management`), `department`, `domain_id`, `sort_order` | `domain_id` -> `domains(id) ON DELETE SET NULL` |
+| `recruitment_cycles` | `id` (`TEXT`) | `title`, `subtitle`, `target_years`, `deadline` (`DATE`), `is_active`, `closed_message`, `allowed_domains` (`JSONB`), `allowed_roles` (`JSONB`), `instructions` | Seeded with `cycle-2026-2027` |
+| `applications` | `id` (`UUID`) | `cycle_id`, `name` (2–100), `email`, `student_id` (2–50), `branch`, `year`, `domain`, `role`, `reason` (5–5000), `status` (`New` \| `Under Review` \| `Accepted` \| `Rejected`), `admin_notes`; unique index `unique_application_email_per_cycle` on `(lower(email), cycle_id)` | Scoped per `cycle_id` |
+| `announcements` | `id` (`UUID`) | `title`, `content`, `badge`, `link_url`, `is_active`, `expires_at` | Filtered by `is_active = true` publicly |
+| `admin_users` | `id` (`UUID`) | `auth_user_id` (`UUID`), `name`, `email` (`UNIQUE`), `role` (`super_admin` \| `domain_lead` \| `social_media` \| `event_manager`), `domain_scope`, `is_active` | `domain_scope` -> `domains(id) ON DELETE SET NULL` |
+
+---
+
 ## 🚢 Vercel & Render Deployment
 
 ### Vercel
