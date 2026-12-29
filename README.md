@@ -596,6 +596,10 @@ The Admin Control Center uses route-level and UI-level Role-Based Access Control
 - **Explicit Round Reset (`handleStartNewRound`)**: Preserves all historical rows in PostgreSQL while creating a fresh active round.
 - **Dynamic Question Builder**: Administrators can toggle `active` state on built-in questions, add custom `text` / `select` questions with comma-separated options, and bulk-transition unread `New` submissions to `Under Review` via `markAllAsReviewed()`.
 
+### Platform Settings & Diagnostics (`src/admin/SettingsAdmin.jsx`)
+- **Active Recruitment Cycle Form**: Accessible exclusively to `super_admin` accounts (`isSuperAdmin`), supporting creating or updating `title`, `subtitle`, `target_years`, `deadline`, `is_active`, `closed_message`, and `instructions` on `recruitment_cycles`.
+- **Infrastructure Health & Cache Utilities**: Displays live `supabase` client connection status, active `VITE_SUPABASE_URL`, schema copy helper (`handleCopySchema`), and a browser cache reset action (`handleResetSeedData`) clearing `drc_*` `localStorage` keys.
+
 ---
 
 ## 🖼️ Screenshots & Visual Assets
