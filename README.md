@@ -268,11 +268,16 @@ git clone https://github.com/utkarsh1906-keshari/Club-Website.git
 cd Club-Website
 npm install
 ```
+> **Note:** A `package-lock.json` file is committed at the project root. Use `npm ci` in CI/CD or clean environments to install exact locked versions of `@supabase/supabase-js`, `react`, `react-router-dom`, `lucide-react`, `vite`, and `oxlint`.
 
 ### 2. Environment Configuration
 Copy `.env.example` to create your local `.env`:
 ```bash
+# macOS / Linux / Git Bash
 cp .env.example .env
+
+# Windows PowerShell
+Copy-Item .env.example .env
 ```
 Fill in your Supabase connection parameters:
 ```env
